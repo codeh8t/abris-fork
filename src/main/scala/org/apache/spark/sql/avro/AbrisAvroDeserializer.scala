@@ -54,6 +54,10 @@ class AbrisAvroDeserializer(rootAvroType: Schema, rootCatalystType: DataType) {
         Array(schemaClz, dataTypeClz, stringClz, booleanClz, stringClz) =>
         // Spark 4.0.0-SNAPSHOT+
         currCtor.newInstance(rootAvroType, rootCatalystType, "LEGACY", false: java.lang.Boolean, "")
+      case currCtor if currCtor.getParameterTypes.toSeq sameElements
+        Array(schemaClz, dataTypeClz, stringClz, booleanClz, stringClz, Integer.TYPE) =>
+        // Spark 4.0.0 release
+        currCtor.newInstance(rootAvroType, rootCatalystType, "LEGACY", false: java.lang.Boolean, "", 0: java.lang.Integer)
     } match {
       case Some(value: AvroDeserializer) =>
         value
